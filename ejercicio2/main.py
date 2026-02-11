@@ -1,7 +1,7 @@
 from multiprocessing import Process, Pipe
-from ejercicio2.proceso1 import filtrar_por_departamento
-from ejercicio2.proceso2 import filtrar_por_salario
-from ejercicio2.proceso3 import escribir_empleados
+from proceso1 import filtrar_por_departamento
+from proceso2 import filtrar_por_salario
+from proceso3 import escribir_empleados
 
 def main():
     # Pedimos datos al usuario

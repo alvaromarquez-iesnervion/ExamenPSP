@@ -1,12 +1,12 @@
 from multiprocessing import Process, Lock
-from ejercicio1.proceso1 import generar_temperaturas
-from ejercicio1.proceso2 import registrar_maxima
-from ejercicio1.proceso3 import registrar_minima
+from proceso1 import generar_temperaturas
+from proceso2 import registrar_maxima
+from proceso3 import registrar_minima
 
 def main():
     DIAS = 31
 
-    # --- FASE 1: Generar ficheros de temperaturas ---
+    # FASE 1: Generar ficheros de temperaturas 
     # Lanzamos 31 procesos simultáneos, uno por cada día de diciembre.
     # Proceso 1 solo necesita el día como parámetro; no hay fichero compartido,
     # así que no necesita Lock (cada proceso escribe en su propio fichero).
@@ -22,7 +22,7 @@ def main():
 
     print(f"Fase 1 completada: {DIAS} ficheros de temperaturas generados.")
 
-    # --- FASE 2: Extraer máximas y mínimas ---
+    #  FASE 2: Extraer máximas y mínimas 
     # Se necesita un Lock para maximas.txt y otro para minimas.txt,
     # ya que 31 procesos de cada tipo escribirán en el mismo fichero.
     lock_max = Lock()
